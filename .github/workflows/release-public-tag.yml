@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           submodules: 'recursive'
           fetch-depth: 0
@@ -33,12 +33,12 @@ jobs:
       - name: Extract release notes
         id: extract_release_notes
         # This is modified to pull multiple versions of the release notes
-        uses: vinnybod/extract-release-notes@v2
+        uses: vinnybod/extract-release-notes@8ff349c083bfd23193ec361812a682590c4b6e89
         with:
           last_version: ${{ env.LATEST_TAG }}
       - name: Create Release
         id: create_release
-        uses: actions/create-release@v1
+        uses: actions/create-release@0cb9c9b65d5d1901c1f53e5e66eaf4afd303e70e
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         with:

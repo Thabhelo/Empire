@@ -17,7 +17,7 @@ jobs:
           echo "TARGET_BRANCH=sponsors-main" >> $GITHUB_ENV
           echo "STARKILLER_TAG=${{ github.event.inputs.starkillerVersion }}-sponsors" >> $GITHUB_ENV
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: sponsors-main
           submodules: 'recursive'
@@ -32,7 +32,7 @@ jobs:
           # Get the version from pyproject.toml using sed
           echo "APP_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)" >> $GITHUB_ENV
       - name: Update Sponsors Changelog
-        uses: vinnybod/keep-a-changelog-new-release@1.4.0
+        uses: vinnybod/keep-a-changelog-new-release@894003d63e80fec42a1c0749bb8236b668039262
         with:
           tag: v${{ env.APP_VERSION }}
           changelogPath: CHANGELOG-SPONSORS.md
@@ -58,7 +58,7 @@ jobs:
       - name: Push new branch
         run: git push origin ${{ env.RELEASE_BRANCH }}
       - name: Create pull request into ${{ env.TARGET_BRANCH }}
-        uses: thomaseizinger/create-pull-request@1.4.0
+        uses: thomaseizinger/create-pull-request@955adb4634198898bc24dca0468514c63a8fc98d
         with:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           head: ${{ env.RELEASE_BRANCH }}

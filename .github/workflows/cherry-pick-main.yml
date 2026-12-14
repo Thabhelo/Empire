@@ -25,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out sponsor repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: 'BC-Security/Empire-Sponsors'
           submodules: 'recursive'
@@ -61,7 +61,7 @@ jobs:
       - name: Push new branch
         run: git push origin cherry-pick-${{ env.COMMIT_HASH }}
       - name: Create pull request into private-main
-        uses: thomaseizinger/create-pull-request@1.4.0
+        uses: thomaseizinger/create-pull-request@955adb4634198898bc24dca0468514c63a8fc98d
         with:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           title: Cherry-pick ${{ github.event.inputs.commitHash }} to private-main

@@ -15,7 +15,7 @@ jobs:
         run: |
           echo "TAG_NAME=$(echo ${{ github.head_ref }} | sed 's/release\///')" >> $GITHUB_ENV
       - name: Check out code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           submodules: 'recursive'
           token: ${{ secrets.RELEASE_TOKEN }}
@@ -25,15 +25,15 @@ jobs:
           git config user.email noreply@github.com
       - name: Extract release notes
         id: extract_release_notes
-        uses: vinnybod/extract-release-notes@v2
+        uses: vinnybod/extract-release-notes@8ff349c083bfd23193ec361812a682590c4b6e89
       - name: Extract release notes - sponsors
         id: extract_release_notes_sponsors
-        uses: vinnybod/extract-release-notes@v2
+        uses: vinnybod/extract-release-notes@8ff349c083bfd23193ec361812a682590c4b6e89
         with:
           changelog_file: CHANGELOG-SPONSORS.md
       - name: Create Release
         id: create_release
-        uses: actions/create-release@v1
+        uses: actions/create-release@0cb9c9b65d5d1901c1f53e5e66eaf4afd303e70e
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         with:
